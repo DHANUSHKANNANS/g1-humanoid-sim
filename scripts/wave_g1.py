@@ -4,10 +4,10 @@ from unitree_sdk2py.idl.default import unitree_hg_msg_dds__LowCmd_
 from unitree_sdk2py.idl.unitree_hg.msg.dds_ import LowCmd_
 from unitree_sdk2py.utils.crc import CRC
 
-# Actuator index for left_shoulder_pitch, from your sensor dump
+# Actuator index for left_shoulder_pitch (G1 motor numbering)
 LEFT_SHOULDER_PITCH = 15
 
-ChannelFactoryInitialize(1, "lo")  # domain_id=1, interface="lo" — matches your config.yaml
+ChannelFactoryInitialize(1, "lo")  # domain_id=1, loopback interface "lo"
 
 pub = ChannelPublisher("rt/lowcmd", LowCmd_)
 pub.Init()
